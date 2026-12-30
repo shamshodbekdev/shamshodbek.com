@@ -1,14 +1,19 @@
-import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import { Container } from "@/components/ui/Container";
-
-const nav = [
-  { href: "/journey", label: "Journey" },
-  { href: "/projects", label: "Projects" },
-  { href: "/writing", label: "Writing" },
-  { href: "/experience", label: "Experience" },
-];
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
+import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
 
 export function Header() {
+  const t = useTranslations("nav");
+
+  const nav = [
+    { href: "/journey", label: t("journey") },
+    { href: "/projects", label: t("projects") },
+    { href: "/writing", label: t("writing") },
+    { href: "/experience", label: t("experience") },
+  ];
+
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-md">
       <Container className="flex h-16 items-center justify-between">
@@ -26,6 +31,10 @@ export function Header() {
             </Link>
           ))}
         </nav>
+        <div className="flex items-center gap-2">
+          <LanguageSwitcher />
+          <ThemeToggle />
+        </div>
       </Container>
     </header>
   );

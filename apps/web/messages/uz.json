@@ -1,0 +1,29 @@
+{
+  "nav": {
+    "journey": "Yo‘l",
+    "projects": "Loyihalar",
+    "writing": "Maqolalar",
+    "experience": "Tajriba"
+  },
+  "hero": {
+    "eyebrow": "shamshodbek.com",
+    "title": "Shaxsiy raqamli identifikatsiya",
+    "subtitle": "Hayot yo‘li · Dasturiy injiniring · Tajribalar · Fikrlar"
+  },
+  "footer": {
+    "copyright": "© {year} Shamshodbek",
+    "github": "GitHub",
+    "email": "Email"
+  },
+  "theme": {
+    "toggle": "Mavzuni almashtirish",
+    "light": "Yorug‘",
+    "dark": "Qorong‘i",
+    "system": "Tizim"
+  },
+  "language": {
+    "label": "Til",
+    "en": "English",
+    "uz": "O‘zbek"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "nav": {
+    "journey": "Journey",
+    "projects": "Projects",
+    "writing": "Writing",
+    "experience": "Experience"
+  },
+  "hero": {
+    "eyebrow": "shamshodbek.com",
+    "title": "Personal Digital Identity",
+    "subtitle": "Life Journey · Software Engineering · Experiences · Thoughts"
+  },
+  "footer": {
+    "copyright": "© {year} Shamshodbek",
+    "github": "GitHub",
+    "email": "Email"
+  },
+  "theme": {
+    "toggle": "Toggle theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "language": {
+    "label": "Language",
+    "en": "English",
+    "uz": "O‘zbek"
+  }
+}
