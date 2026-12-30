@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: shamshodbek-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: shamshodbek
+      POSTGRES_USER: shamshodbek
+      POSTGRES_PASSWORD: shamshodbek
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shamshodbek -d shamshodbek"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:

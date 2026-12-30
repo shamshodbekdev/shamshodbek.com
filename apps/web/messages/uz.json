@@ -5,11 +5,6 @@
     "writing": "Maqolalar",
     "experience": "Tajriba"
   },
-  "hero": {
-    "eyebrow": "shamshodbek.com",
-    "title": "Shaxsiy raqamli identifikatsiya",
-    "subtitle": "Hayot yo‘li · Dasturiy injiniring · Tajribalar · Fikrlar"
-  },
   "footer": {
     "copyright": "© {year} Shamshodbek",
     "github": "GitHub",
@@ -26,26 +21,54 @@
     "en": "English",
     "uz": "O‘zbek"
   },
+  "common": {
+    "readMore": "O‘qish",
+    "viewAll": "Barchasi",
+    "allProjects": "Barcha loyihalar",
+    "allWriting": "Barcha maqolalar",
+    "backToWriting": "Maqolalarga qaytish",
+    "minRead": "{minutes} daqiqa o‘qish",
+    "publishedOn": "Chop etilgan: {date}",
+    "tags": "Teglar",
+    "source": "Manba",
+    "live": "Sayt",
+    "noItems": "Hozircha bo‘sh."
+  },
+  "home": {
+    "eyebrow": "Shamshodbek · Dasturiy ta’minot muhandisi",
+    "title": "Men dasturiy ta’minot yarataman va o‘rganganlarimni yozib boraman.",
+    "intro": "Asosan Python, Go va veb texnologiyalar bilan ishlayman. Bu yerda ishga tushirgan loyihalarim, ular ortidagi qarorlar va hali o‘rganayotgan narsalarimni saqlab boraman.",
+    "ctaWriting": "Maqolalarni o‘qish",
+    "ctaProjects": "Loyihalarni ko‘rish",
+    "aboutLabel": "Men haqimda",
+    "featuredProjects": "Tanlangan ishlar",
+    "latestWriting": "So‘nggi maqolalar",
+    "journeyPreview": "Yo‘l",
+    "contactLabel": "Bog‘lanish",
+    "contactText": "Agar bu yerdagi biror narsa foydali bo‘lsa yoki loyiha haqida gaplashmoqchi bo‘lsangiz, yozing.",
+    "contactCta": "Xat yozish",
+    "basedIn": "{location}da yashayman"
+  },
   "pages": {
     "journey": {
       "title": "Yo‘l",
       "description": "Hayotdagi muhim voqealar, qarorlar va o‘zgarishlar.",
-      "empty": "Hozircha yozuvlar yo‘q. Tez orada."
+      "empty": "Hozircha yozuvlar yo‘q."
     },
     "projects": {
       "title": "Loyihalar",
       "description": "Men loyihalagan, qurgan va ishga tushirgan dasturlar.",
-      "empty": "Hozircha loyihalar yo‘q. Tez orada."
+      "empty": "Hozircha loyihalar yo‘q."
     },
     "writing": {
       "title": "Maqolalar",
       "description": "Fikrlar, tahlillar va maqolalar.",
-      "empty": "Hozircha maqolalar yo‘q. Tez orada."
+      "empty": "Hozircha maqolalar yo‘q."
     },
     "experience": {
       "title": "Tajriba",
       "description": "Texnologiyalar, tizimlar, arxitektura va real loyihalardan saboqlar.",
-      "empty": "Hozircha tajriba yozuvlari yo‘q. Tez orada."
+      "empty": "Hozircha tajriba yozuvlari yo‘q."
     }
   }
 }

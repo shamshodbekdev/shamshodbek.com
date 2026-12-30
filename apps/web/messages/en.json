@@ -5,11 +5,6 @@
     "writing": "Writing",
     "experience": "Experience"
   },
-  "hero": {
-    "eyebrow": "shamshodbek.com",
-    "title": "Personal Digital Identity",
-    "subtitle": "Life Journey · Software Engineering · Experiences · Thoughts"
-  },
   "footer": {
     "copyright": "© {year} Shamshodbek",
     "github": "GitHub",
@@ -26,26 +21,54 @@
     "en": "English",
     "uz": "O‘zbek"
   },
+  "common": {
+    "readMore": "Read more",
+    "viewAll": "View all",
+    "allProjects": "All projects",
+    "allWriting": "All writing",
+    "backToWriting": "Back to writing",
+    "minRead": "{minutes} min read",
+    "publishedOn": "Published on {date}",
+    "tags": "Tags",
+    "source": "Source",
+    "live": "Live",
+    "noItems": "Nothing here yet."
+  },
+  "home": {
+    "eyebrow": "Shamshodbek · Software Engineer",
+    "title": "I build software and write down what I learn.",
+    "intro": "I work mostly with Python, Go, and the web. Here I keep a record of the projects I ship, the decisions behind them, and the things I'm still figuring out.",
+    "ctaWriting": "Read the writing",
+    "ctaProjects": "See projects",
+    "aboutLabel": "About",
+    "featuredProjects": "Selected work",
+    "latestWriting": "Latest writing",
+    "journeyPreview": "Journey",
+    "contactLabel": "Say hello",
+    "contactText": "If something here was useful, or you want to talk about a project, send a message.",
+    "contactCta": "Email me",
+    "basedIn": "Based in {location}"
+  },
   "pages": {
     "journey": {
       "title": "Journey",
       "description": "Milestones, decisions, and changes along the way.",
-      "empty": "No entries yet. Coming soon."
+      "empty": "No entries yet."
     },
     "projects": {
       "title": "Projects",
       "description": "Software I have designed, built, and shipped.",
-      "empty": "No projects yet. Coming soon."
+      "empty": "No projects yet."
     },
     "writing": {
       "title": "Writing",
       "description": "Thoughts, analyses, and articles.",
-      "empty": "No articles yet. Coming soon."
+      "empty": "No articles yet."
     },
     "experience": {
       "title": "Experience",
       "description": "Technologies, systems, architecture, and lessons from real projects.",
-      "empty": "No experience entries yet. Coming soon."
+      "empty": "No experience entries yet."
     }
   }
 }

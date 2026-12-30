@@ -1,13 +1,11 @@
 import { cn } from "@/lib/utils";
 
-type ButtonVariant = "primary" | "secondary" | "ghost" | "link";
-type ButtonSize = "sm" | "md" | "lg";
+export type ButtonVariant = "primary" | "secondary" | "ghost" | "link";
+export type ButtonSize = "sm" | "md" | "lg";
 
 const variants: Record<ButtonVariant, string> = {
-  primary:
-    "bg-accent text-white hover:bg-accent-hover",
-  secondary:
-    "border border-border bg-surface hover:bg-border/50",
+  primary: "bg-accent text-white hover:bg-accent-hover dark:text-stone-950",
+  secondary: "border border-border bg-surface hover:bg-border/50",
   ghost: "hover:bg-border/50",
   link: "text-accent underline-offset-4 hover:underline",
 };
@@ -17,6 +15,21 @@ const sizes: Record<ButtonSize, string> = {
   md: "h-10 px-4 text-sm",
   lg: "h-12 px-6 text-base",
 };
+
+const base =
+  "inline-flex cursor-pointer items-center justify-center rounded-md font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50";
+
+export function buttonClassName({
+  variant = "primary",
+  size = "md",
+  className,
+}: {
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  className?: string;
+} = {}): string {
+  return cn(base, variants[variant], sizes[size], className);
+}
 
 export function Button({
   variant = "primary",
@@ -29,15 +42,7 @@ export function Button({
   size?: ButtonSize;
 }) {
   return (
-    <button
-      className={cn(
-        "inline-flex items-center justify-center rounded-md font-medium transition-colors duration-200 disabled:pointer-events-none disabled:opacity-50",
-        variants[variant],
-        sizes[size],
-        className
-      )}
-      {...props}
-    >
+    <button className={buttonClassName({ variant, size, className })} {...props}>
       {children}
     </button>
   );
