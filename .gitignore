@@ -39,4 +39,4 @@ apps/api/staticfiles/
 # Coverage
 coverage/
 .coverage
-htmlcov/
+htmlcov/*.tsbuildinfo
