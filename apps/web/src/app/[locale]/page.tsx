@@ -6,8 +6,11 @@ import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Timeline } from "@/components/ui/Timeline";
 import { ArticleCard } from "@/components/ui/ArticleCard";
 import { ProjectCard } from "@/components/ui/ProjectCard";
+import { Avatar } from "@/components/ui/Avatar";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { graph, personJsonLd, profilePageJsonLd, websiteJsonLd } from "@/lib/seo";
 import { profile } from "@/content/profile";
 import { journeyEntries } from "@/content/journey";
 import { projects } from "@/content/projects";
@@ -15,6 +18,7 @@ import { articles } from "@/content/writing";
 import { pick, type Locale } from "@/content/types";
 import { formatDate } from "@/lib/format";
 import { readingTime } from "@/lib/reading";
+import { siteConfig } from "@/content/site";
 
 export default async function HomePage({
   params,
@@ -38,14 +42,29 @@ export default async function HomePage({
 
   return (
     <>
+      <JsonLd
+        data={graph([
+          personJsonLd(locale),
+          websiteJsonLd(locale),
+          profilePageJsonLd(locale, `/${locale}`),
+        ])}
+      />
       <Header />
       <main>
         <section className="pb-12 pt-16 sm:pb-16 sm:pt-24">
           <Container>
-            <p className="text-xs uppercase tracking-[0.2em] text-muted">
-              {t("eyebrow")}
-            </p>
-            <h1 className="mt-5 max-w-3xl font-serif text-4xl leading-[1.15] tracking-tight sm:text-6xl">
+            <div className="flex items-center gap-4">
+              <Avatar name="Shamshodbek Maxammadjonov" />
+              <div>
+                <p className="text-xs uppercase tracking-[0.2em] text-muted">
+                  {t("eyebrow")}
+                </p>
+                <p className="mt-1 text-sm text-muted">
+                  {pick(profile.role, locale)} · {pick(profile.location, locale)}
+                </p>
+              </div>
+            </div>
+            <h1 className="mt-6 max-w-3xl font-serif text-4xl leading-[1.15] tracking-tight sm:text-6xl">
               {t("title")}
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
@@ -73,6 +92,40 @@ export default async function HomePage({
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
+          </Container>
+        </Section>
+
+        <Section className="border-t border-border py-12 sm:py-16">
+          <Container>
+            <h2 className="text-xs uppercase tracking-[0.2em] text-muted">
+              {locale === "uz" ? "Qisqacha ma’lumot" : "Quick facts"}
+            </h2>
+            <dl className="mt-5 grid max-w-2xl gap-4 text-sm sm:grid-cols-2">
+              <div>
+                <dt className="text-muted">{locale === "uz" ? "To‘liq ism" : "Full name"}</dt>
+                <dd className="mt-1 font-medium">Shamshodbek Maxammadjonov</dd>
+              </div>
+              <div>
+                <dt className="text-muted">{locale === "uz" ? "Taxalluslar" : "Also known as"}</dt>
+                <dd className="mt-1 font-medium">Shamshodbek, shamshodbekdev</dd>
+              </div>
+              <div>
+                <dt className="text-muted">{locale === "uz" ? "Kasb" : "Role"}</dt>
+                <dd className="mt-1 font-medium">{pick(profile.role, locale)}</dd>
+              </div>
+              <div>
+                <dt className="text-muted">{locale === "uz" ? "Joylashuv" : "Location"}</dt>
+                <dd className="mt-1 font-medium">{pick(profile.location, locale)}</dd>
+              </div>
+              <div className="sm:col-span-2">
+                <dt className="text-muted">
+                  {locale === "uz" ? "Asosiy texnologiyalar" : "Core technologies"}
+                </dt>
+                <dd className="mt-1 font-medium">
+                  {siteConfig.knowsAbout.slice(0, 12).join(", ")}
+                </dd>
+              </div>
+            </dl>
           </Container>
         </Section>
 

@@ -9,6 +9,8 @@ import { Badge } from "@/components/ui/Badge";
 import { ArticleBody } from "@/components/writing/ArticleBody";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { articleJsonLd, breadcrumbJsonLd, graph, personJsonLd } from "@/lib/seo";
 import { articles, getArticleBySlug } from "@/content/writing";
 import { pick, type Locale } from "@/content/types";
 import { formatDate } from "@/lib/format";
@@ -32,13 +34,20 @@ export async function generateMetadata({
     return {};
   }
 
-  const loc = locale as Locale;
+  const loc: Locale = locale === "uz" ? "uz" : "en";
   const title = pick(article.title, loc);
   const description = pick(article.excerpt, loc);
 
   return {
     title,
     description,
+    alternates: {
+      canonical: `/${loc}/writing/${article.slug}`,
+      languages: {
+        en: `/en/writing/${article.slug}`,
+        uz: `/uz/writing/${article.slug}`,
+      },
+    },
     openGraph: {
       title,
       description,
@@ -54,7 +63,7 @@ export default async function ArticlePage({
   params: Promise<{ locale: string; slug: string }>;
 }) {
   const { locale: localeParam, slug } = await params;
-  const locale = localeParam as Locale;
+  const locale: Locale = localeParam === "uz" ? "uz" : "en";
   const article = getArticleBySlug(slug);
 
   if (!article) {
@@ -70,6 +79,16 @@ export default async function ArticlePage({
 
   return (
     <>
+      <JsonLd
+        data={graph([
+          personJsonLd(locale),
+          articleJsonLd(article, locale, `/${locale}/writing/${article.slug}`),
+          breadcrumbJsonLd([
+            { name: "Writing", path: `/${locale}/writing` },
+            { name: title, path: `/${locale}/writing/${article.slug}` },
+          ]),
+        ])}
+      />
       <Header />
       <main>
         <Section className="pt-12 sm:pt-16">
