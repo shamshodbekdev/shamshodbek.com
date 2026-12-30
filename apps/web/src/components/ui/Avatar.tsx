@@ -11,10 +11,10 @@ export function Avatar({ name = "Shamshodbek" }: { name?: string }) {
       <Image
         src="/images/avatar.webp"
         alt={name}
-        width={96}
-        height={96}
+        width={112}
+        height={112}
         priority
-        className="h-20 w-20 rounded-full border border-border object-cover"
+        className="h-24 w-24 rounded-full border border-border object-cover"
       />
     );
   }
@@ -29,7 +29,7 @@ export function Avatar({ name = "Shamshodbek" }: { name?: string }) {
   return (
     <div
       aria-label={name}
-      className="flex h-20 w-20 items-center justify-center rounded-full border border-border bg-surface font-serif text-2xl font-medium text-accent"
+      className="flex h-24 w-24 items-center justify-center rounded-full border border-border bg-surface font-serif text-2xl font-medium text-accent"
     >
       {initials}
     </div>
