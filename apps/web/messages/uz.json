@@ -25,5 +25,27 @@
     "label": "Til",
     "en": "English",
     "uz": "O‘zbek"
+  },
+  "pages": {
+    "journey": {
+      "title": "Yo‘l",
+      "description": "Hayotdagi muhim voqealar, qarorlar va o‘zgarishlar.",
+      "empty": "Hozircha yozuvlar yo‘q. Tez orada."
+    },
+    "projects": {
+      "title": "Loyihalar",
+      "description": "Men loyihalagan, qurgan va ishga tushirgan dasturlar.",
+      "empty": "Hozircha loyihalar yo‘q. Tez orada."
+    },
+    "writing": {
+      "title": "Maqolalar",
+      "description": "Fikrlar, tahlillar va maqolalar.",
+      "empty": "Hozircha maqolalar yo‘q. Tez orada."
+    },
+    "experience": {
+      "title": "Tajriba",
+      "description": "Texnologiyalar, tizimlar, arxitektura va real loyihalardan saboqlar.",
+      "empty": "Hozircha tajriba yozuvlari yo‘q. Tez orada."
+    }
   }
 }

@@ -25,5 +25,27 @@
     "label": "Language",
     "en": "English",
     "uz": "O‘zbek"
+  },
+  "pages": {
+    "journey": {
+      "title": "Journey",
+      "description": "Milestones, decisions, and changes along the way.",
+      "empty": "No entries yet. Coming soon."
+    },
+    "projects": {
+      "title": "Projects",
+      "description": "Software I have designed, built, and shipped.",
+      "empty": "No projects yet. Coming soon."
+    },
+    "writing": {
+      "title": "Writing",
+      "description": "Thoughts, analyses, and articles.",
+      "empty": "No articles yet. Coming soon."
+    },
+    "experience": {
+      "title": "Experience",
+      "description": "Technologies, systems, architecture, and lessons from real projects.",
+      "empty": "No experience entries yet. Coming soon."
+    }
   }
 }
