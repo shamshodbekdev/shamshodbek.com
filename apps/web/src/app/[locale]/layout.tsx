@@ -79,6 +79,9 @@ export async function generateMetadata({
         en: "/en",
         uz: "/uz",
       },
+      types: {
+        "application/rss+xml": locale === "uz" ? "/uz/rss.xml" : "/rss.xml",
+      },
     },
     openGraph: {
       type: "website",
@@ -113,8 +116,6 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
-const themeInit = `(function(){try{var t=localStorage.getItem('theme')||'system';var d=t==='dark'||(t==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.toggle('dark',d);}catch(e){}})();`;
-
 export default async function LocaleLayout({
   children,
   params,
@@ -132,10 +133,10 @@ export default async function LocaleLayout({
       className={`${inter.variable} ${jetbrainsMono.variable} ${newsreader.variable}`}
       suppressHydrationWarning
     >
+      <head>
+        <Script src="/theme-init.js" strategy="beforeInteractive" />
+      </head>
       <body>
-        <Script id="theme-init" strategy="beforeInteractive">
-          {themeInit}
-        </Script>
         <JsonLd data={graph([personJsonLd(locale), websiteJsonLd(locale)])} />
         <NextIntlClientProvider messages={messages}>{children}</NextIntlClientProvider>
       </body>
