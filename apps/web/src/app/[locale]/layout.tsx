@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Newsreader } from "next/font/google";
-import Script from "next/script";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { Providers } from "@/components/Providers";
 import { graph, personJsonLd, websiteJsonLd } from "@/lib/seo";
 import { siteConfig } from "@/content/site";
 import "../globals.css";
@@ -133,12 +133,11 @@ export default async function LocaleLayout({
       className={`${inter.variable} ${jetbrainsMono.variable} ${newsreader.variable}`}
       suppressHydrationWarning
     >
-      <head>
-        <Script src="/theme-init.js" strategy="beforeInteractive" />
-      </head>
       <body>
         <JsonLd data={graph([personJsonLd(locale), websiteJsonLd(locale)])} />
-        <NextIntlClientProvider messages={messages}>{children}</NextIntlClientProvider>
+        <Providers>
+          <NextIntlClientProvider messages={messages}>{children}</NextIntlClientProvider>
+        </Providers>
       </body>
     </html>
   );
