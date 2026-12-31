@@ -9,29 +9,11 @@ import { graph, personJsonLd, websiteJsonLd } from "@/lib/seo";
 import { siteConfig } from "@/content/site";
 import "../globals.css";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", display: "swap" });
+const newsreader = Newsreader({ subsets: ["latin"], variable: "--font-newsreader", display: "swap" });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains",
-  display: "swap",
-});
-
-const newsreader = Newsreader({
-  subsets: ["latin"],
-  variable: "--font-newsreader",
-  display: "swap",
-});
-
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale: localeParam } = await params;
   const locale = localeParam === "uz" ? "uz" : "en";
 
@@ -47,41 +29,22 @@ export async function generateMetadata({
 
   return {
     metadataBase: new URL(siteConfig.url),
-    title: {
-      default: title,
-      template: "%s · Shamshodbek",
-    },
+    title: { default: title, template: "%s · Shamshodbek" },
     description,
     applicationName: siteConfig.name,
     authors: [{ name: siteConfig.name, url: siteConfig.url }],
     creator: siteConfig.name,
     publisher: siteConfig.name,
     keywords: [
-      "Shamshodbek",
-      "Shamshodbek Maxammadjonov",
-      "Shamshodbek Muhammadjonov",
-      "shamshodbekdev",
-      "shamshodbek dev",
-      "Uzbek developer",
-      "O‘zbek dasturchi",
-      "Software Engineer Uzbekistan",
-      "Python developer",
-      "Go developer",
-      "Django",
-      "FastAPI",
-      "Next.js",
-      "hosting infrastructure",
-      "Telegram Mini Apps",
+      "Shamshodbek", "Shamshodbek Maxammadjonov", "Shamshodbek Muhammadjonov",
+      "shamshodbekdev", "shamshodbek dev", "Uzbek developer", "O‘zbek dasturchi",
+      "Software Engineer Uzbekistan", "Python developer", "Go developer",
+      "Django", "FastAPI", "Next.js", "hosting infrastructure", "Telegram Mini Apps",
     ],
     alternates: {
       canonical: `/${locale}`,
-      languages: {
-        en: "/en",
-        uz: "/uz",
-      },
-      types: {
-        "application/rss+xml": locale === "uz" ? "/uz/rss.xml" : "/rss.xml",
-      },
+      languages: { en: "/en", uz: "/uz" },
+      types: { "application/rss+xml": locale === "uz" ? "/uz/rss.xml" : "/rss.xml" },
     },
     openGraph: {
       type: "website",
@@ -90,25 +53,10 @@ export async function generateMetadata({
       siteName: siteConfig.name,
       title,
       description,
-      images: [
-        {
-          url: siteConfig.avatarPath,
-          width: 512,
-          height: 512,
-          alt: siteConfig.name,
-        },
-      ],
+      images: [{ url: siteConfig.avatarPath, width: 512, height: 512, alt: siteConfig.name }],
     },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: [siteConfig.avatarPath],
-    },
-    robots: {
-      index: true,
-      follow: true,
-    },
+    twitter: { card: "summary_large_image", title, description, images: [siteConfig.avatarPath] },
+    robots: { index: true, follow: true },
   };
 }
 
@@ -128,11 +76,7 @@ export default async function LocaleLayout({
   const messages = await getMessages();
 
   return (
-    <html
-      lang={locale}
-      className={`${inter.variable} ${jetbrainsMono.variable} ${newsreader.variable}`}
-      suppressHydrationWarning
-    >
+    <html lang={locale} className={`${inter.variable} ${jetbrainsMono.variable} ${newsreader.variable}`} suppressHydrationWarning>
       <body>
         <JsonLd data={graph([personJsonLd(locale), websiteJsonLd(locale)])} />
         <Providers>
