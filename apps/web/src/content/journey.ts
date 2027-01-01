@@ -37,11 +37,14 @@ export const journeyEntries: JourneyEntry[] = [
   },
   {
     period: { en: "Now", uz: "Hozir" },
-    title: { en: "Building hosting and products", uz: "Hosting va mahsulotlar qurish" },
+    title: {
+      en: "Backend & infrastructure engineering",
+      uz: "Backend va infratuzilma muhandisligi",
+    },
     description: {
       en: "Working on hosting infrastructure, control panels, Telegram Mini Apps, and backend services. Still learning, still writing things down.",
       uz: "Hosting infratuzilmasi, boshqaruv panellari, Telegram Mini App'lar va backend xizmatlari ustida ishlayapman. Hali ham o‘rganyapman va yozib boraman.",
     },
-    tags: ["Next.js", "Django", "FastAPI", "Kubernetes"],
+    tags: ["Python", "Go", "Django", "FastAPI", "Kubernetes"],
   },
 ];

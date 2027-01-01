@@ -11,8 +11,12 @@ export const siteConfig = {
     "shamshodbek dev",
   ],
   jobTitle: {
-    en: "Software Engineer",
-    uz: "Dasturiy ta’minot muhandisi",
+    en: "Backend & Infrastructure Engineer",
+    uz: "Backend va infratuzilma muhandisi",
+  },
+  headline: {
+    en: "Software Engineer · Backend & Infrastructure",
+    uz: "Dasturiy ta’minot muhandisi · Backend va infratuzilma",
   },
   email: "shamshodbekdev@gmail.com",
   github: "https://github.com/shamshodbekdev",
@@ -45,6 +49,8 @@ export const siteConfig = {
     "Telegram Mini Apps",
     "Distributed Systems",
     "Backend Engineering",
+    "Cloud Infrastructure",
+    "Systems Engineering",
     "EdTech",
   ],
 } as const;

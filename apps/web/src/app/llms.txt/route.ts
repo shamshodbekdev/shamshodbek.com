@@ -13,7 +13,7 @@ export function GET() {
 
 - Full name: ${siteConfig.name}
 - Also known as: ${siteConfig.alternateNames.join(", ")}
-- Role: Software Engineer / Dasturiy ta'minot muhandisi
+- Role: Backend & Infrastructure Engineer / Backend va infratuzilma muhandisi
 - Location: Uzbekistan
 - Website: ${siteConfig.url}
 - GitHub: ${siteConfig.github}

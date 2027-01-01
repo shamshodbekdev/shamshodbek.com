@@ -13,19 +13,23 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "sw
 const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", display: "swap" });
 const newsreader = Newsreader({ subsets: ["latin"], variable: "--font-newsreader", display: "swap" });
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
   const { locale: localeParam } = await params;
   const locale = localeParam === "uz" ? "uz" : "en";
 
   const title =
     locale === "uz"
-      ? "Shamshodbek Maxammadjonov — Dasturiy ta’minot muhandisi"
-      : "Shamshodbek Maxammadjonov — Software Engineer";
+      ? "Shamshodbek Maxammadjonov — Backend va infratuzilma muhandisi"
+      : "Shamshodbek Maxammadjonov — Backend & Infrastructure Engineer";
 
   const description =
     locale === "uz"
-      ? "Shamshodbek Maxammadjonovning shaxsiy raqamli identifikatsiyasi: hayot yo‘li, dasturiy ta’minot muhandisligi, loyihalar, maqolalar va tajriba."
-      : "Personal digital identity of Shamshodbek Maxammadjonov — life journey, software engineering, projects, writing, and experience.";
+      ? "Shamshodbek Maxammadjonovning shaxsiy raqamli identifikatsiyasi: backend va infratuzilma muhandisligi, loyihalar, maqolalar va tajriba."
+      : "Personal digital identity of Shamshodbek Maxammadjonov — backend and infrastructure engineering, projects, writing, and experience.";
 
   return {
     metadataBase: new URL(siteConfig.url),
@@ -36,10 +40,24 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     creator: siteConfig.name,
     publisher: siteConfig.name,
     keywords: [
-      "Shamshodbek", "Shamshodbek Maxammadjonov", "Shamshodbek Muhammadjonov",
-      "shamshodbekdev", "shamshodbek dev", "Uzbek developer", "O‘zbek dasturchi",
-      "Software Engineer Uzbekistan", "Python developer", "Go developer",
-      "Django", "FastAPI", "Next.js", "hosting infrastructure", "Telegram Mini Apps",
+      "Shamshodbek",
+      "Shamshodbek Maxammadjonov",
+      "Shamshodbek Muhammadjonov",
+      "shamshodbekdev",
+      "shamshodbek dev",
+      "Backend Engineer",
+      "Infrastructure Engineer",
+      "Cloud Infrastructure",
+      "Uzbek developer",
+      "O‘zbek dasturchi",
+      "Software Engineer Uzbekistan",
+      "Python developer",
+      "Go developer",
+      "Django",
+      "FastAPI",
+      "Next.js",
+      "hosting infrastructure",
+      "Telegram Mini Apps",
     ],
     alternates: {
       canonical: `/${locale}`,
@@ -76,7 +94,11 @@ export default async function LocaleLayout({
   const messages = await getMessages();
 
   return (
-    <html lang={locale} className={`${inter.variable} ${jetbrainsMono.variable} ${newsreader.variable}`} suppressHydrationWarning>
+    <html
+      lang={locale}
+      className={`${inter.variable} ${jetbrainsMono.variable} ${newsreader.variable}`}
+      suppressHydrationWarning
+    >
       <body>
         <JsonLd data={graph([personJsonLd(locale), websiteJsonLd(locale)])} />
         <Providers>
